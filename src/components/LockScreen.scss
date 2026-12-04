@@ -1,0 +1,505 @@
+.lock-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem 2.25rem;
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", sans-serif;
+  user-select: none;
+  overflow: hidden;
+  animation: lock-fade-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  &.lock-screen--unlocking {
+    pointer-events: none;
+    animation: lock-unlock-out 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+.lock-wallpaper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.04);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.lock-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(0, 0, 0, 0.25) 0%,
+    rgba(0, 0, 0, 0.65) 100%
+  );
+  pointer-events: none;
+}
+
+.lock-shader-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.lock-shader-stripes {
+  position: absolute;
+  bottom: -10%;
+  right: -10%;
+  width: 75%;
+  height: 115%;
+  opacity: 0.45;
+  -webkit-mask-image: linear-gradient(to left, black 30%, transparent 100%);
+  mask-image: linear-gradient(to left, black 30%, transparent 100%);
+  filter: blur(90px);
+}
+
+body.theme-moon {
+  .lock-shader-stripes {
+    background: linear-gradient(
+      -45deg,
+      #090d16 0%,
+      #1e1b4b 25%,
+      #3b0764 50%,
+      #6d28d9 75%,
+      #06b6d4 100%
+    );
+  }
+}
+
+body.theme-sun {
+  .lock-shader-stripes {
+    background: linear-gradient(
+      -45deg,
+      #022c22 0%,
+      #064e3b 25%,
+      #0f172a 50%,
+      #10b981 75%,
+      #84cc16 100%
+    );
+  }
+}
+
+.lock-glass-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  backdrop-filter: blur(26px) saturate(140%);
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+  background: rgba(8, 10, 16, 0.3);
+  pointer-events: none;
+}
+
+/* ── TOP STATUS BAR ───────────────────────────────────────── */
+.lock-status-bar {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.lock-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.68rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.lock-wifi-icon {
+  width: 14px;
+  height: 14px;
+  display: block;
+
+  &.is-off {
+    opacity: 0.4;
+  }
+}
+
+.lock-battery-icon {
+  width: 22px;
+  height: 11px;
+  display: block;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* ── CLOCK & DATE ─────────────────────────────────────────── */
+.lock-clock-section {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: clamp(0.5rem, 3vh, 2.2rem);
+}
+
+.lock-date {
+  font-size: clamp(1rem, 1.9vw, 1.35rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+  margin-bottom: 0.15rem;
+}
+
+.lock-time-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.lock-time {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", sans-serif;
+  font-size: clamp(4.2rem, 10vw, 6.8rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+.lock-period {
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+  letter-spacing: 0.02em;
+}
+
+/* ── AUTH / PROFILE CARD ──────────────────────────────────── */
+.lock-auth-section {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  max-width: 320px;
+  margin-top: auto;
+  margin-bottom: clamp(1.2rem, 4vh, 2.5rem);
+}
+
+.lock-avatar-wrap {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  padding: 12px;
+  background: rgba(20, 24, 30, 0.65);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), 0 0 24px rgba(16, 185, 129, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lock-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.lock-user-meta {
+  text-align: center;
+}
+
+.lock-username {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.lock-handle {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 0.1rem;
+}
+
+.lock-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+
+  &.lock-form--shake {
+    animation: lock-shake 0.46s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  }
+
+  &.lock-form--error .lock-input-pill {
+    border-color: rgba(248, 113, 113, 0.78);
+    box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.25);
+  }
+}
+
+.lock-input-pill {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.35rem 0.3rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+
+  &:focus-within {
+    background: rgba(255, 255, 255, 0.19);
+    border-color: rgba(255, 255, 255, 0.45);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12), 0 10px 28px rgba(0, 0, 0, 0.34);
+  }
+}
+
+.lock-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.55);
+    letter-spacing: normal;
+    font-weight: 400;
+  }
+}
+
+.lock-eye-btn,
+.lock-submit-btn {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.14s ease, color 0.16s ease;
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  &:active {
+    transform: scale(0.92);
+  }
+}
+
+.lock-eye-btn {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.65);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+  }
+}
+
+.lock-submit-btn {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+
+  &:hover {
+    background: #10b981;
+    color: #04130d;
+  }
+}
+
+.lock-hint {
+  min-height: 1.2rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+  text-align: center;
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  &.is-error {
+    color: #fecaca;
+    background: rgba(127, 29, 29, 0.45);
+    border-color: rgba(248, 113, 113, 0.35);
+  }
+}
+
+/* ── BOTTOM POWER BAR ─────────────────────────────────────── */
+.lock-power-bar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2rem;
+}
+
+.lock-power-action {
+  appearance: none;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: color 0.18s ease, transform 0.16s ease;
+
+  .lock-power-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.18s ease, border-color 0.18s ease;
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  &:hover {
+    color: #ffffff;
+    transform: translateY(-1px);
+
+    .lock-power-circle {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+/* ── SLEEP OVERLAY ────────────────────────────────────────── */
+.lock-sleep-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10010;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  animation: lock-fade-in 0.35s ease-out forwards;
+}
+
+.lock-sleep-hint {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.38);
+  letter-spacing: 0.02em;
+}
+
+/* ── KEYFRAMES ────────────────────────────────────────────── */
+@keyframes lock-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lock-unlock-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes lock-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  18% {
+    transform: translateX(-10px);
+  }
+  36% {
+    transform: translateX(9px);
+  }
+  54% {
+    transform: translateX(-7px);
+  }
+  72% {
+    transform: translateX(5px);
+  }
+  90% {
+    transform: translateX(-2px);
+  }
+}
+
+/* ── RESPONSIVE ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .lock-screen {
+    padding: 0.9rem 1rem calc(env(safe-area-inset-bottom) + 1.4rem);
+  }
+
+  .lock-status-bar {
+    gap: 0.45rem;
+  }
+
+  .lock-status-pill {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.55rem;
+  }
+
+  .lock-avatar-wrap {
+    width: 74px;
+    height: 74px;
+    padding: 10px;
+  }
+
+  .lock-input {
+    font-size: 16px; // Prevents mobile Safari auto-zoom
+  }
+
+  .lock-power-bar {
+    gap: 1.65rem;
+  }
+}
