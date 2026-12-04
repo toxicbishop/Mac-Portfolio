@@ -17,9 +17,10 @@ interface CliProps {
     cli: boolean
   }>>
   cliTheme: string
+  onLock: () => void
 }
 
-const Cli: React.FC<CliProps> = ({ windowName, setWindowsState, cliTheme }) => {
+const Cli: React.FC<CliProps> = ({ windowName, setWindowsState, cliTheme, onLock }) => {
   const commands = {
     about: {
       description: 'About me',
@@ -161,6 +162,14 @@ Instagram: instagram.com/toxicbishop_/
       usage: 'echo <string>',
       fn: (...args: string[]) => args.join(' '),
     },
+    lock: {
+      description: 'Lock the screen',
+      usage: 'lock',
+      fn: () => {
+        window.setTimeout(() => onLock(), 250)
+        return 'Locking screen...'
+      },
+    },
   }
 
   const welcomeMessage = `
@@ -185,6 +194,7 @@ Try these:
   linkedin     → Open LinkedIn
   twitter      → Open X/Twitter
   instagram    → Open Instagram
+  lock         → Lock the screen
 
 Type 'help' to see all commands.
 

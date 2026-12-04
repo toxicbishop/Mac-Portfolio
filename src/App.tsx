@@ -1,8 +1,9 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import './app.scss'
 import Dock from './components/Dock'
 import Nav from './components/Nav'
 import Morphtext from './components/Morphtext'
+import LockScreen from './components/LockScreen'
 import Github from './components/windows/Github'
 import Gitlab from './components/windows/Gitlab'
 import Note from './components/windows/Note'
@@ -29,15 +30,39 @@ const App: React.FC = () => {
   })
 
   const [isShutDown, setIsShutDown] = useState(false)
+  const [isLocked, setIsLocked] = useState(true)
   const [showAboutModal, setShowAboutModal] = useState(false)
   const [cliTheme, setCliTheme] = useState('#00ff00')
   const [isWifiConnected, setIsWifiConnected] = useState(true)
+
+  useEffect(() => {
+    if (isShutDown || isLocked) return
+
+    const handleLockShortcut = (e: KeyboardEvent) => {
+      const key = e.key.toLowerCase()
+      const isMacShortcut = e.ctrlKey && e.metaKey && key === 'q'
+      const isAltShortcut = e.ctrlKey && e.shiftKey && key === 'l'
+      if (isMacShortcut || isAltShortcut) {
+        e.preventDefault()
+        setIsLocked(true)
+      }
+    }
+
+    window.addEventListener('keydown', handleLockShortcut)
+    return () => window.removeEventListener('keydown', handleLockShortcut)
+  }, [isShutDown, isLocked])
 
   return (
     <main>
       {isShutDown ? (
         <div className="shut-down-overlay">
-          <button onClick={() => setIsShutDown(false)} className="power-btn">
+          <button
+            onClick={() => {
+              setIsShutDown(false)
+              setIsLocked(true)
+            }}
+            className="power-btn"
+          >
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -55,6 +80,11 @@ const App: React.FC = () => {
         </div>
       ) : (
         <>
+          <div
+            style={{ position: 'relative', width: '100%', height: '100%', zIndex: 0 }}
+            aria-hidden={isLocked}
+            inert={isLocked}
+          >
           {/* ─── Base wallpaper — the Unsplash landscape from the demo ── */}
           <img
             src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1600&q=85"
@@ -125,6 +155,7 @@ const App: React.FC = () => {
 
           <Nav
             setIsShutDown={setIsShutDown}
+            onLock={() => setIsLocked(true)}
             setShowAboutModal={setShowAboutModal}
             WindowsState={WindowsState}
             setWindowsState={setWindowsState}
@@ -149,7 +180,12 @@ const App: React.FC = () => {
             <Spotify windowName="Spotify" setWindowsState={setWindowsState} isWifiConnected={isWifiConnected} />
           )}
           {WindowsState.cli && (
-            <Cli windowName="CLI" setWindowsState={setWindowsState} cliTheme={cliTheme} />
+            <Cli
+              windowName="CLI"
+              setWindowsState={setWindowsState}
+              cliTheme={cliTheme}
+              onLock={() => setIsLocked(true)}
+            />
           )}
 
           {/* About This Mac Modal */}
@@ -181,6 +217,16 @@ const App: React.FC = () => {
                 <p className="copyright">™ & © 2026 toxicbishop. All Rights Reserved.</p>
               </div>
             </div>
+          )}
+          </div>
+
+          {isLocked && (
+            <LockScreen
+              onUnlock={() => setIsLocked(false)}
+              onShutDown={() => setIsShutDown(true)}
+              onRestart={() => window.location.reload()}
+              isWifiConnected={isWifiConnected}
+            />
           )}
         </>
       )}

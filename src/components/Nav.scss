@@ -275,7 +275,24 @@
     &:hover {
         background: #007aff;
         color: white;
+
+        .dropdown-shortcut {
+            color: rgba(255, 255, 255, 0.85);
+        }
     }
+}
+
+.dropdown-item--shortcut {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.dropdown-shortcut {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.45);
+    letter-spacing: 0.5px;
 }
 
 .dropdown-divider {

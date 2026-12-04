@@ -18,6 +18,7 @@ interface WindowsState {
 
 interface NavProps {
   setIsShutDown: React.Dispatch<React.SetStateAction<boolean>>
+  onLock: () => void
   setShowAboutModal: React.Dispatch<React.SetStateAction<boolean>>
   WindowsState: WindowsState
   setWindowsState: React.Dispatch<React.SetStateAction<WindowsState>>
@@ -57,6 +58,7 @@ function SunIcon() {
 
 const Nav: React.FC<NavProps> = ({
   setIsShutDown,
+  onLock,
   setShowAboutModal,
   WindowsState,
   setWindowsState,
@@ -154,6 +156,17 @@ const Nav: React.FC<NavProps> = ({
             <div className="apple-dropdown">
               <div className="dropdown-item" onClick={() => { setActiveDropdown(null); setShowAboutModal(true) }}>
                 About This Portfolio
+              </div>
+              <div className="dropdown-divider" />
+              <div
+                className="dropdown-item dropdown-item--shortcut"
+                onClick={() => {
+                  setActiveDropdown(null)
+                  onLock()
+                }}
+              >
+                <span>Lock Screen</span>
+                <span className="dropdown-shortcut">⌃⌘Q</span>
               </div>
               <div className="dropdown-divider" />
               <div className="dropdown-item" onClick={() => { setActiveDropdown(null); window.location.reload() }}>
