@@ -4,6 +4,7 @@ import './note.scss'
 import Markdown from 'react-markdown'
 import SyntaxHighlighter from 'react-syntax-highlighter'
 import { atelierDuneDark } from 'react-syntax-highlighter/dist/esm/styles/hljs'
+import { assetUrl } from '@/lib/utils'
 
 interface NoteProps {
   setWindowsState: React.Dispatch<React.SetStateAction<{
@@ -20,7 +21,7 @@ const Note: React.FC<NoteProps> = ({ setWindowsState, windowName }) => {
   const [markdownContent, setMarkdownContent] = useState<string | null>(null)
 
   useEffect(() => {
-    fetch('/note.txt')
+    fetch(assetUrl('note.txt'))
       .then(response => response.text())
       .then(text => setMarkdownContent(text))
       .catch(() => setMarkdownContent('// Unable to load note.txt'))

@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react'
 import './Nav.scss'
 import DateTime from './DateTime'
+import { assetUrl } from '@/lib/utils'
 
 const STORAGE_KEY = 'sky-mode'
 
@@ -150,7 +151,7 @@ const Nav: React.FC<NavProps> = ({
             className={`apple-icon ${activeDropdown === 'apple' ? 'active-menu-label' : ''}`}
             onClick={() => toggleDropdown('apple')}
           >
-            <img src="/nav-icons/apple.svg" alt="Apple" />
+            <img src={assetUrl('nav-icons/apple.svg')} alt="Apple" />
           </div>
           {activeDropdown === 'apple' && (
             <div className="apple-dropdown">
@@ -290,7 +291,7 @@ const Nav: React.FC<NavProps> = ({
             onClick={() => toggleDropdown('wifi')}
             style={{ cursor: 'pointer', padding: '3px 8px', borderRadius: '4px', opacity: isWifiConnected ? 1 : 0.4 }}
           >
-            <img src="/nav-icons/wifi.svg" alt="WiFi" />
+            <img src={assetUrl('nav-icons/wifi.svg')} alt="WiFi" />
           </div>
           {activeDropdown === 'wifi' && (
             <div className="apple-dropdown wifi-dropdown" style={{ right: 0, left: 'auto', width: '220px' }}>

@@ -11,6 +11,7 @@ import Resume from './components/windows/Resume'
 import Spotify from './components/windows/Spotify'
 import Cli from './components/windows/Cli'
 import InkReveal from './components/ui/ink-reveal'
+import { assetUrl } from '@/lib/utils'
 
 interface WindowsState {
   github: boolean
@@ -193,7 +194,7 @@ const App: React.FC = () => {
             <div className="about-modal-overlay" onClick={() => setShowAboutModal(false)}>
               <div className="about-modal" onClick={(e) => e.stopPropagation()}>
                 <div className="about-modal-close" onClick={() => setShowAboutModal(false)} />
-                <img src="/favicon.svg" alt="toxicbishop logo" className="about-logo" />
+                <img src={assetUrl('favicon.svg')} alt="toxicbishop logo" className="about-logo" />
                 <h2>toxicbishop OS</h2>
                 <p className="version">Version 1.0.0 (React 19 + TypeScript)</p>
                 <div className="specs">

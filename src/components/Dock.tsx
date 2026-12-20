@@ -1,5 +1,6 @@
 import React, { useRef } from 'react'
 import './Dock.scss'
+import { assetUrl } from '@/lib/utils'
 
 interface DockItem {
   key: string
@@ -58,71 +59,71 @@ const Dock: React.FC<DockProps> = ({ setWindowsState }) => {
     {
       key: 'github',
       className: 'github',
-      src: '/doc-icons/github.svg',
+      src: assetUrl('doc-icons/github.svg'),
       onClick: () => setWindowsState(prev => ({ ...prev, github: true })),
     },
     {
       key: 'gitlab',
       className: 'gitlab',
-      src: '/doc-icons/gitlab.svg',
+      src: assetUrl('doc-icons/gitlab.svg'),
       onClick: () => setWindowsState(prev => ({ ...prev, gitlab: true })),
     },
     {
       key: 'discord',
       className: 'discord',
-      src: '/doc-icons/discord-icon.svg',
+      src: assetUrl('doc-icons/discord-icon.svg'),
       isLink: true,
       href: 'https://discord.com/users/701732138269016064',
     },
     {
       key: 'calender',
       className: 'calender',
-      src: '/doc-icons/calender.svg',
+      src: assetUrl('doc-icons/calender.svg'),
       onClick: () => window.open('https://calendar.google.com/calendar/u/0/r', '_blank'),
     },
     {
       key: 'linkedin',
       className: 'linkedin',
-      src: '/doc-icons/linkedin.svg',
+      src: assetUrl('doc-icons/linkedin.svg'),
       onClick: () => window.open('https://www.linkedin.com/in/pranav-arun/', '_blank'),
     },
     {
       key: 'twitter',
       className: 'twitter',
-      src: '/doc-icons/twitter.svg',
+      src: assetUrl('doc-icons/twitter.svg'),
       isLink: true,
       href: 'https://x.com/Pranav63076884',
     },
     {
       key: 'instagram',
       className: 'instagram',
-      src: '/doc-icons/instagram.svg',
+      src: assetUrl('doc-icons/instagram.svg'),
       isLink: true,
       href: 'https://www.instagram.com/toxicbishop_/',
     },
     {
       key: 'note',
       className: 'note',
-      src: '/doc-icons/note.svg',
+      src: assetUrl('doc-icons/note.svg'),
       onClick: () => setWindowsState(prev => ({ ...prev, note: true })),
     },
     {
       key: 'mail',
       className: 'mail',
-      src: '/doc-icons/mail.svg',
+      src: assetUrl('doc-icons/mail.svg'),
       isLink: true,
       href: 'https://mail.google.com/mail/?view=cm&fs=1&to=pranavarun19@gmail.com&su=Portfolio%20Contact&body=Hello%20I%20want%20to%20connect',
     },
     {
       key: 'spotify',
       className: 'spotify',
-      src: '/doc-icons/spotify.svg',
+      src: assetUrl('doc-icons/spotify.svg'),
       onClick: () => setWindowsState(prev => ({ ...prev, spotify: true })),
     },
     {
       key: 'cli',
       className: 'cli',
-      src: '/doc-icons/cli.svg',
+      src: assetUrl('doc-icons/cli.svg'),
       onClick: () => setWindowsState(prev => ({ ...prev, cli: true })),
     },
   ]

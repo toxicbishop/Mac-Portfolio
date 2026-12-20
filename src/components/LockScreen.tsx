@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import './LockScreen.scss'
+import { assetUrl } from '@/lib/utils'
 
 export const DEMO_PASSCODE = '1234'
 
@@ -121,7 +122,7 @@ const LockScreen: React.FC<LockScreenProps> = ({
       <header className="lock-status-bar">
         <div className="lock-status-pill" title={isWifiConnected ? 'Wi-Fi Connected' : 'Wi-Fi Off'}>
           <img
-            src="/nav-icons/wifi.svg"
+            src={assetUrl('nav-icons/wifi.svg')}
             alt="Wi-Fi"
             className={`lock-wifi-icon${isWifiConnected ? '' : ' is-off'}`}
           />
@@ -168,7 +169,7 @@ const LockScreen: React.FC<LockScreenProps> = ({
       {/* Bottom User Profile & Passcode Form */}
       <section className="lock-auth-section">
         <div className="lock-avatar-wrap">
-          <img src="/favicon.svg" alt="Pranav Arun avatar" className="lock-avatar" />
+          <img src={assetUrl('favicon.svg')} alt="Pranav Arun avatar" className="lock-avatar" />
         </div>
 
         <div className="lock-user-meta">
